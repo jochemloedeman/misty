@@ -32,8 +32,8 @@ resource "cloudflare_zone_setting" "tls_1_3" {
 }
 
 resource "cloudflare_bot_management" "this" {
-  zone_id            = var.cloudflare_zone_id
-  ai_bots_protection = "block"
+  zone_id     = var.cloudflare_zone_id
+  ai_training = "block"
 }
 
 resource "cloudflare_ruleset" "waf_managed" {
