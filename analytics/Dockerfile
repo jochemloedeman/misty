@@ -1,4 +1,4 @@
-FROM python:3.13-slim
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 
 ENV DUCKDB_VERSION=1.5.3 \
     SUPERCRONIC_VERSION=0.2.46 \
@@ -34,7 +34,8 @@ RUN set -eux; \
     apt-get autoremove -y; \
     rm -rf /var/lib/apt/lists/*
 
-RUN pip install --no-cache-dir mcp-server-motherduck==1.0.7
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt && rm /tmp/requirements.txt
 
 RUN set -eux; \
     duckdb -c "SET extension_directory = '${DUCKDB_EXTENSION_DIR}'; INSTALL postgres;"; \

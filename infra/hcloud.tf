@@ -16,7 +16,8 @@ resource "hcloud_server" "this" {
   backups     = true
 
   user_data = templatefile("${path.module}/templates/cloud-init.yml.tftpl", {
-    tailscale_authkey = tailscale_tailnet_key.this.key
+    tailscale_authkey   = tailscale_tailnet_key.this.key
+    auto_updates_script = base64encode(file("${path.module}/../scripts/enable-auto-updates.sh"))
   })
 
   public_net {
