@@ -77,3 +77,7 @@ analytics-serve:
 [group('backup')]
 restore key:
     {{ compose_obs }} run --rm db-backup sh -c 'export PGPASSWORD=$(cat /run/secrets/postgres_password); rclone cat "$RCLONE_REMOTE/{{ key }}" | pg_restore --clean --if-exists --no-owner -d "$PGDATABASE"'
+
+[group('infra')]
+enable-auto-updates:
+    ssh misty 'sudo bash -s' < scripts/enable-auto-updates.sh
