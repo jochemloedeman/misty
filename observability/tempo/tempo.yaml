@@ -13,13 +13,10 @@ distributor:
         http:
           endpoint: "0.0.0.0:4318"
 
-backend_scheduler:
-  provider:
-    compaction:
-      compaction:
-        block_retention: 72h
+ingester:
+  max_block_duration: 5m
 
-backend_worker:
+compactor:
   compaction:
     block_retention: 72h
 
