@@ -10,7 +10,8 @@ data "cloudflare_ip_ranges" "this" {}
 resource "hcloud_server" "this" {
   name        = "misty"
   image       = "ubuntu-24.04"
-  server_type = "cx23"
+  server_type = "cx33"
+  keep_disk   = true
   location    = "fsn1"
   ssh_keys    = [hcloud_ssh_key.this.id]
   backups     = true
